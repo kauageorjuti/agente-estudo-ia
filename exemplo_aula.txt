@@ -1,0 +1,59 @@
+SISTEMAS OPERACIONAIS — AULA 5: GERENCIAMENTO DE PROCESSOS
+
+1. CONCEITO DE PROCESSO
+Um processo é um programa em execução. Diferente de um programa (que é estático, armazenado em disco), um processo é dinâmico e possui um contexto de execução.
+
+Componentes de um processo:
+- Código (text segment): instruções do programa
+- Dados (data segment): variáveis globais e estáticas
+- Pilha (stack): variáveis locais e chamadas de funções
+- Heap: memória alocada dinamicamente (malloc, new)
+- PCB (Process Control Block): estrutura do SO que armazena o estado do processo
+
+2. PROCESS CONTROL BLOCK (PCB)
+O PCB é a estrutura de dados central do gerenciamento de processos. Contém:
+- PID (Process Identifier): identificador único
+- Estado do processo (running, ready, waiting, etc.)
+- Program Counter (PC): próxima instrução a executar
+- Registradores da CPU
+- Informações de escalonamento (prioridade, tempo de CPU)
+- Informações de memória (tabela de páginas)
+- Informações de I/O (arquivos abertos)
+
+3. ESTADOS DE UM PROCESSO
+Diagrama de estados:
+- New: processo sendo criado
+- Ready: pronto para executar, aguardando a CPU
+- Running: sendo executado pela CPU
+- Waiting/Blocked: aguardando evento de I/O
+- Terminated: processo finalizado
+
+Transições importantes:
+- Ready → Running: escalonador atribui a CPU (dispatch)
+- Running → Ready: timeout do quantum de tempo (preempção)
+- Running → Waiting: processo faz chamada de I/O
+- Waiting → Ready: I/O concluído (interrupt)
+
+4. ESCALONAMENTO DE PROCESSOS
+O escalonador (scheduler) decide qual processo recebe a CPU.
+
+Filas de escalonamento:
+- Job queue: todos os processos no sistema
+- Ready queue: processos prontos na memória principal
+- Device queues: processos aguardando dispositivos de I/O
+
+Tipos de escalonadores:
+- Long-term scheduler: controla o grau de multiprogramação
+- Short-term scheduler (CPU scheduler): escolhe qual processo na ready queue executa
+- Medium-term scheduler: swapping (remover/inserir processos na memória)
+
+5. CRIAÇÃO E TERMINAÇÃO DE PROCESSOS
+- fork(): cria um processo filho (cópia do pai) — Unix/Linux
+- exec(): substitui a imagem do processo por um novo programa
+- wait(): processo pai aguarda filho terminar
+- exit(): termina o processo, libera recursos
+
+Relação pai-filho:
+- Pai pode esperar o filho (wait) ou executar concorrentemente
+- Filho herda recursos do pai (arquivos abertos, variáveis de ambiente)
+- Ao terminar sem wait(), o filho vira processo zumbi (zombie)

@@ -1,0 +1,92 @@
+REDES DE COMPUTADORES — AULA 3: MODELO OSI E TCP/IP
+
+1. MODELO OSI (Open Systems Interconnection)
+O modelo OSI é um padrão de referência criado pela ISO que divide a comunicação em redes em 7 camadas independentes. Cada camada tem uma função específica e se comunica apenas com as camadas adjacentes.
+
+As 7 camadas (de baixo para cima):
+
+Camada 1 - FÍSICA:
+- Transmissão de bits brutos pelo meio físico (cabos, fibra, ondas de rádio)
+- Define tensões, frequências, conectores e taxas de transmissão
+- Exemplos: Ethernet (cabo), Wi-Fi, Bluetooth, USB
+- Unidade de dados: bit
+
+Camada 2 - ENLACE DE DADOS:
+- Transferência confiável de quadros entre nós adjacentes
+- Detecção e correção de erros (CRC - Cyclic Redundancy Check)
+- Controle de acesso ao meio (MAC - Medium Access Control)
+- Endereçamento físico: endereço MAC (48 bits, ex: 00:1A:2B:3C:4D:5E)
+- Exemplos de protocolos: Ethernet, PPP, Wi-Fi (802.11)
+- Unidade de dados: quadro (frame)
+
+Camada 3 - REDE:
+- Roteamento de pacotes entre redes diferentes
+- Endereçamento lógico: endereço IP (IPv4 32 bits / IPv6 128 bits)
+- Fragmentação e remontagem de pacotes
+- Exemplos de protocolos: IP, ICMP, ARP, OSPF, BGP
+- Dispositivo: roteador
+- Unidade de dados: pacote
+
+Camada 4 - TRANSPORTE:
+- Comunicação fim a fim entre processos (aplicação a aplicação)
+- Controle de fluxo e controle de congestionamento
+- Multiplexação: usa portas (0 a 65535) para identificar processos
+- Dois protocolos principais:
+  * TCP (Transmission Control Protocol): orientado a conexão, confiável, garante entrega e ordem
+  * UDP (User Datagram Protocol): sem conexão, não garante entrega, mais rápido
+- Unidade de dados: segmento (TCP) / datagrama (UDP)
+
+Camada 5 - SESSÃO:
+- Estabelece, gerencia e encerra sessões de comunicação
+- Controle de diálogo (half-duplex ou full-duplex)
+- Sincronização com checkpoints
+- Exemplos: NetBIOS, RPC
+
+Camada 6 - APRESENTAÇÃO:
+- Tradução, criptografia e compressão de dados
+- Garante que os dados sejam legíveis para a aplicação
+- Exemplos: SSL/TLS (criptografia), JPEG, ASCII, UTF-8
+
+Camada 7 - APLICAÇÃO:
+- Interface direta com o usuário e as aplicações
+- Protocolos de alto nível para serviços específicos
+- Exemplos: HTTP/HTTPS (web), FTP (arquivos), SMTP/IMAP (e-mail), DNS (nomes), SSH
+
+2. MODELO TCP/IP (Arquitetura Internet)
+Na prática, a internet usa o modelo TCP/IP, que simplifica o OSI em 4 camadas:
+
+- Camada de ACESSO À REDE (equivale às camadas 1 e 2 do OSI)
+- Camada de INTERNET (equivale à camada 3 do OSI) — protocolo IP
+- Camada de TRANSPORTE (equivale à camada 4 do OSI) — TCP e UDP
+- Camada de APLICAÇÃO (equivale às camadas 5, 6 e 7 do OSI)
+
+3. ENDEREÇAMENTO IP
+IPv4:
+- 32 bits divididos em 4 octetos: ex: 192.168.1.10
+- Máscara de sub-rede define parte de rede e parte de host
+- Classes: A (0-127), B (128-191), C (192-223)
+- IPs privados (não roteáveis na internet): 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16
+- NAT (Network Address Translation): permite que vários dispositivos compartilhem um IP público
+
+IPv6:
+- 128 bits em notação hexadecimal: ex: 2001:0db8:85a3::8a2e:0370:7334
+- Criado para resolver a escassez de endereços IPv4
+- Não precisa de NAT (espaço de endereçamento suficiente)
+
+4. PROTOCOLOS IMPORTANTES
+
+DNS (Domain Name System):
+- Traduz nomes de domínio para endereços IP (ex: google.com → 142.250.79.46)
+- Hierarquia: Root → TLD (.com, .br) → Domínio → Subdomínio
+- Porta 53, usa UDP (consultas rápidas) ou TCP (transferências de zona)
+
+HTTP/HTTPS:
+- HTTP: protocolo de transferência de hipertexto, porta 80
+- HTTPS: HTTP + TLS/SSL, porta 443 (dados criptografados)
+- Modelo requisição-resposta (cliente-servidor)
+- Métodos: GET, POST, PUT, DELETE, PATCH
+
+TCP - Three-Way Handshake (Estabelecimento de conexão):
+1. SYN: cliente envia pedido de sincronização
+2. SYN-ACK: servidor confirma e envia seu próprio SYN
+3. ACK: cliente confirma — conexão estabelecida
